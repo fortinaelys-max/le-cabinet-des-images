@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="images/fond2.jpg">
+<title>Le Cabinet des Images</title>
+
+<style>
+
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+/* FOND */
+#bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("images/fond2.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+h1 {
+  color: white;
+  font-size: 70px;
+  margin-bottom: 80px;
+  text-shadow: 3px 3px 10px black;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ligne {
+  display: flex;
+  gap: 40px;
+}
+
+/* BOUTONS */
+button {
+  width: 300px;
+  padding: 20px;
+  font-size: 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.9);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: white;
+}
+
+/* =========================
+   MUSÉE
+========================= */
+
+#muséeContainer {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 5000;
+  display: inline-block;
+}
+
+#muséeBouton {
+  width: 90px;
+  height: 110px;
+  border-radius: 12px;
+  border: 2px solid rgba(180,150,90,0.7);
+  background: rgba(255,248,235,0.6);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+#muséeBouton img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#muséeContainer:hover #muséeBouton img {
+  opacity: 1;
+}
+
+#muséeCarte {
+  position: absolute;
+  top: 120px;
+  right: 0;
+
+  width: 260px;
+  padding: 18px;
+  border-radius: 16px;
+
+  background: linear-gradient(rgba(255,252,245,0.98), rgba(245,238,220,0.98));
+  border: 2px solid rgba(200,170,110,0.6);
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+  color: #3a2b1a;
+
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition: 0.35s ease;
+}
+
+#muséeContainer:hover #muséeCarte,
+#muséeCarte:hover {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* =========================
+   CHAT
+========================= */
+
+#chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  height: 260px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+#messages div {
+  cursor: pointer;
+  padding: 2px;
+}
+
+#messages div:hover {
+  text-decoration: line-through;
+  color: red;
+}
+
+#input {
+  display: flex;
+  gap: 5px;
+}
+
+#input input {
+  flex: 1;
+  padding: 8px;
+}
+
+#input button {
+  width: 60px;
+  padding: 8px;
+}
+
+/* bouton fermer */
+#closeChat {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#closeChat:hover {
+  color: red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<h1>Le Cabinet des Images</h1>
+
+<div class="menu">
+
+  <div class="ligne">
+    <button>Bouton 3</button>
+    <button onclick="window.location.href='choixmultiples.html'">Choix multiples</button>
+  </div>
+
+  <div class="ligne">
+    <button>Bouton 4</button>
+    <button onclick="window.location.href='culture.html'">À votre culture !</button>
+  </div>
+
+</div>
+
+<!-- MUSÉE -->
+<div id="muséeContainer">
+
+  <div id="muséeBouton">
+    <img src="images/joconde.jpg" alt="Musée">
+  </div>
+
+  <div id="muséeCarte">
+    <h3>Le Cabinet</h3>
+    <p>Un lieu où les images parlent entre elles.</p>
+    <hr>
+    <p><strong>Une erreur ?</strong></p>
+    <p>Clique pour ouvrir le tchat.</p>
+  </div>
+
+</div>
+
+<!-- CHAT -->
+<div id="chat">
+
+  <div id="closeChat">✕</div>
+
+  <div id="messages"></div>
+
+  <div id="input">
+    <input id="text" placeholder="Écrire une erreur...">
+    <button onclick="send()">OK</button>
+  </div>
+
+</div>
+
+<script>
+
+window.addEventListener("load", () => {
+  document.getElementById("bg").style.opacity = "1";
+  loadMessages();
+});
+
+/* ouvrir tchat */
+document.getElementById("muséeCarte").onclick = () => {
+  document.getElementById("chat").style.display = "flex";
+};
+
+/* fermer tchat */
+document.getElementById("closeChat").onclick = () => {
+  document.getElementById("chat").style.display = "none";
+};
+
+/* envoyer message */
+function send() {
+  const input = document.getElementById("text");
+  const msg = input.value.trim();
+
+  if (!msg) return;
+
+  addMessage(msg);
+  input.value = "";
+}
+
+/* ajouter message */
+function addMessage(msg) {
+  const messages = document.getElementById("messages");
+
+  const div = document.createElement("div");
+  div.textContent = "• " + msg;
+
+  /* suppression au clic */
+  div.onclick = () => {
+    div.remove();
+    deleteMessage(msg);
+  };
+
+  messages.appendChild(div);
+  saveMessage(msg);
+}
+
+/* sauvegarde */
+function saveMessage(msg) {
+  let data = JSON.parse(localStorage.getItem("erreurs") || "[]");
+  data.push(msg);
+  localStorage.setItem("erreurs", JSON.stringify(data));
+}
+
+/* suppression stockage */
+function deleteMessage(msg) {
+  let data = JSON.parse(localStorage.getItem("erreurs") || "[]");
+  data = data.filter(m => m !== msg);
+  localStorage.setItem("erreurs", JSON.stringify(data));
+}
+
+/* chargement */
+function loadMessages() {
+  let data = JSON.parse(localStorage.getItem("erreurs") || "[]");
+
+  const messages = document.getElementById("messages");
+  messages.innerHTML = "";
+
+  data.forEach(msg => addMessage(msg));
+}
+
+</script>
+
+</body>
+</html>

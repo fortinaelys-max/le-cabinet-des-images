@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+
+<title>Mythologie</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+  margin: 0;
+
+  height: 100vh;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)),
+    url("images/fond1.jpg") center/cover no-repeat fixed;
+
+  color: white;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+#info {
+
+  position: fixed;
+
+  bottom: 20px;
+  left: 20px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: rgba(0,0,0,0.6);
+
+  color: white;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  font-weight: bold;
+
+  font-family: Georgia, serif;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: 0.3s;
+
+  z-index: 1000;
+}
+
+#info:hover {
+  transform: scale(1.1);
+  background: rgba(0,0,0,0.8);
+}
+
+#infoCard {
+
+  position: absolute;
+
+  bottom: 50px;
+  left: 0;
+
+  width: 240px;
+
+  background: linear-gradient(
+    rgba(35,25,15,0.92),
+    rgba(15,10,5,0.92)
+  );
+
+  color: #f4e7c5;
+
+  padding: 14px 16px;
+
+  border-radius: 14px;
+
+  border: 2px solid rgba(201,165,76,0.5);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.5);
+
+  font-size: 16px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform: translateY(10px);
+
+  transition: 0.3s;
+
+  backdrop-filter: blur(6px);
+}
+
+#info:hover #infoCard {
+
+  opacity: 1;
+
+  transform: translateY(0px);
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+#image {
+
+  width: 80%;
+  max-width: 650px;
+  min-width: 300px;
+
+  max-height: 70vh;
+
+  object-fit: contain;
+
+  border-radius: 18px;
+
+  margin-bottom: 20px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.5),
+    0 0 25px rgba(255,255,255,0.08);
+
+  border: 3px solid rgba(255,255,255,0.15);
+}
+
+/* =========================
+   CHOIX
+========================= */
+
+.choices {
+
+  display: flex;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+}
+
+button {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 16px 24px;
+
+  font-size: 22px;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  border: none;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  background: rgba(255,255,255,0.96);
+
+  color: #111;
+
+  background-size: cover;
+  background-position: center;
+
+  transition: 0.3s;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.25);
+
+  text-shadow: none;
+}
+
+button:hover {
+
+  transform: scale(1.06);
+
+}
+
+button::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0);
+
+  transition: 0.3s;
+}
+
+button:hover::before {
+
+  background: rgba(255,255,255,0.05);
+}
+
+/* =========================
+   CARTE
+========================= */
+
+#card {
+
+  position: fixed;
+
+  right: 20px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 320px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,0.98),
+      rgba(242,236,224,0.98)
+    );
+
+  color: #1f1a14;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  display: none;
+
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.35);
+
+  border: 2px solid rgba(181,149,87,0.5);
+
+  backdrop-filter: blur(4px);
+}
+
+#card h3 {
+
+  font-family: 'Cinzel', serif;
+
+  font-size: 28px;
+
+  margin-top: 0;
+
+  color: #4d3412;
+}
+
+/* =========================
+   SUIVANT
+========================= */
+
+#next {
+
+  margin-top: 25px;
+
+  display: none;
+
+  justify-content: center;
+}
+
+/* =========================
+   SCORE
+========================= */
+
+#scoreBoard {
+
+  position: fixed;
+
+  left: 20px;
+  top: 20px;
+
+  background:
+    linear-gradient(
+      rgba(35,25,15,0.85),
+      rgba(15,10,5,0.85)
+    );
+
+  padding: 18px 22px;
+
+  border-radius: 18px;
+
+  font-size: 28px;
+
+  border: 2px solid rgba(201,165,76,0.5);
+
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.4);
+
+  color: #f4e7c5;
+}
+
+/* =========================
+   +1
+========================= */
+
+#plusOne {
+
+  position: fixed;
+
+  left: 260px;
+  top: 18px;
+
+  font-size: 42px;
+
+  color: gold;
+
+  opacity: 0;
+
+  transform: translateY(0px);
+
+  transition: 0.6s;
+
+  pointer-events: none;
+
+  text-shadow:
+    0 0 10px rgba(255,215,0,0.6);
+}
+
+/* =========================
+   FIN
+========================= */
+
+#finEcran {
+
+  background:
+    linear-gradient(
+      rgba(255,248,235,0.97),
+      rgba(235,223,200,0.98)
+    );
+
+  padding: 70px;
+
+  border-radius: 35px;
+
+  border: 10px solid #b08b42;
+
+  box-shadow:
+    0 0 60px rgba(0,0,0,0.5),
+    inset 0 0 30px rgba(255,255,255,0.5);
+
+  min-width: 760px;
+
+  backdrop-filter: blur(5px);
+}
+
+#finTitre {
+
+  font-family: 'Cinzel', serif;
+
+  font-size: 90px;
+
+  color: #2b1d10;
+
+  margin-bottom: 20px;
+
+  letter-spacing: 5px;
+
+  text-transform: uppercase;
+
+  text-shadow:
+    1px 1px 0px rgba(255,255,255,0.5),
+    0 4px 12px rgba(0,0,0,0.15);
+}
+
+#finSousTitre {
+
+  font-size: 32px;
+
+  color: #6b4a1d;
+
+  margin-bottom: 35px;
+
+  font-style: italic;
+}
+
+#finScore {
+
+  font-size: 52px;
+
+  color: #3f2d16;
+
+  margin-bottom: 50px;
+}
+
+.finButton {
+
+  background:
+    linear-gradient(
+      #ffffff,
+      #ece3d3
+    );
+
+  color: #2a1d0f;
+
+  font-size: 26px;
+
+  padding: 18px 36px;
+
+  border-radius: 16px;
+
+  border: 2px solid #b08b42;
+
+  transition: 0.3s;
+
+  font-family: 'Cinzel', serif;
+
+  box-shadow:
+    0 6px 15px rgba(0,0,0,0.2);
+}
+
+.finButton:hover {
+
+  transform: scale(1.08);
+
+  background:
+    linear-gradient(
+      #f7e9c7,
+      #e0c37f
+    );
+}
+
+/* =========================
+   CONFETTIS
+========================= */
+
+#confetti {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+#finRang {
+
+  margin-top: -10px;
+
+  margin-bottom: 40px;
+
+  font-size: 34px;
+
+  color: #7a551f;
+
+  font-style: italic;
+
+  letter-spacing: 2px;
+}
+
+/* CACHE LE JEU AU DEBUT */
+
+#image,
+#choices,
+#next,
+#card,
+#scoreBoard,
+#plusOne,
+#info {
+
+  display: none;
+}
+
+#menuQuestions {
+
+  position: fixed;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 20px;
+
+  background:
+    linear-gradient(
+      rgba(25,20,15,0.92),
+      rgba(10,8,5,0.92)
+    );
+
+  padding: 50px;
+
+  border-radius: 30px;
+
+  border: 3px solid rgba(201,165,76,0.5);
+
+  box-shadow:
+    0 0 40px rgba(0,0,0,0.5);
+
+  z-index: 3000;
+}
+
+#retourBtn {
+
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+
+  border-radius: 50%;
+
+  border: 2px solid rgba(212,175,55,0.65);
+
+  background:
+    linear-gradient(
+      rgba(120,85,25,0.95),
+      rgba(60,40,10,0.98)
+    );
+
+  color: #f7e7b0;
+
+  font-size: 30px;
+
+  font-family: 'Cinzel', serif;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 18px rgba(212,175,55,0.25),
+    inset 0 0 10px rgba(255,230,150,0.08);
+
+  transition: 0.3s;
+}
+
+#retourBtn:hover {
+
+  transform: scale(1.1);
+
+  background:
+    linear-gradient(
+      rgba(170,125,40,0.98),
+      rgba(90,60,15,0.98)
+    );
+
+  box-shadow:
+    0 0 25px rgba(255,215,100,0.45);
+}
+
+#menuQuestions h2 {
+
+  margin: 0 0 20px 0;
+
+  color: #f4e7c5;
+
+  font-size: 42px;
+
+  font-family: 'Cinzel', serif;
+
+  text-align: center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="info">
+  i
+  <div id="infoCard">
+    <h3>Rangs divins</h3>
+    <p>0% : Mortel oublié</p>
+    <p>25% : Disciple des temples</p>
+    <p>50% : Héros béni</p>
+    <p>75% : Favori de l’Olympe</p>
+    <p>100% : Égal des dieux</p>
+  </div>
+</div>
+
+<!-- SCORE -->
+
+<div id="scoreBoard">
+  Bénédiction des dieux :
+  <span id="score">0</span>
+</div>
+
+<div id="plusOne">+1</div>
+
+<!-- IMAGE -->
+
+<div id="menuQuestions">
+
+  <button id="retourBtn"
+  onclick="history.back()">
+
+    ←
+
+  </button>
+
+  <h1>Choisissez votre épreuve</h1>
+
+  <button onclick="demarrerJeu(15)">
+    15 tableaux
+  </button>
+
+  <button onclick="demarrerJeu(25)">
+    25 tableaux
+  </button>
+
+  <button onclick="demarrerJeu(50)">
+    50 tableaux
+  </button>
+
+  <button onclick="demarrerJeu('all')">
+    Tous les tableaux
+  </button>
+
+</div>
+
+<img id="image">
+
+<!-- CHOIX -->
+
+<div class="choices" id="choices"></div>
+
+<!-- SUIVANT -->
+
+<div id="next"></div>
+
+<!-- CARTE -->
+
+<div id="card"></div>
+
+<!-- CONFETTIS -->
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* =========================
+   ICONOGRAPHIES
+========================= */
+
+const iconographies = [
+
+{
+  nom: "Jupiter et Danaé",
+  explication: "Danaé reçoit Zeus sous forme de pluie d’or.",
+
+  tableaux: [
+
+    { image: "images/danae1.jpg", titre: "Danaé", peintre: "Titien" },
+    { image: "images/danae2.jpg", titre: "Danaé", peintre: "Rembrandt" },
+    { image: "images/danae3.jpg", titre: "Danaé", peintre: "Klimt" },
+    { image: "images/danae4.jpg", titre: "Danaé", peintre: "Mabuse" },
+    { image: "images/danae5.jpg", titre: "Danaé et la pluie d'or", peintre: "Béotie" }
+
+  ]
+},
+
+{
+  nom: "Apollon et Daphné",
+  explication: "Daphné se transforme en laurier pour échapper à Apollon.",
+
+  tableaux: [
+
+    { image: "images/daphne1.jpg", titre: "Apollon et Daphné", peintre: "Bernini" },
+    { image: "images/daphne2.jpg", titre: "Apollon et Daphné", peintre: "Poussin" },
+    { image: "images/daphne3.jpg", titre: "Apollon poursuivant Daphné", peintre: "Tiepolo" },
+    { image: "images/daphne4.jpg", titre: "Apollon", peintre: "Dossi" },
+    { image: "images/daphne5.jpg", titre: "Apollon et Daphné", peintre: "L'Albane" }
+
+  ]
+},
+
+{
+  nom: "L'enlèvement d'Europe",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/europe1.jpg", titre: "L'enlèvement d'Europe", peintre: "Inconnu" },
+    { image: "images/europe2.jpg", titre: "Le Rapt d'Europe", peintre: "Titien" },
+    { image: "images/europe3.jpg", titre: "Paysage avec l'enlèvement d'Europe", peintre: "Minderhout" },
+    { image: "images/europe4.jpg", titre: "L'enlèvement d'Europe", peintre: "Ricci" },
+    { image: "images/europe5.jpg", titre: "Europe sur le taureau", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "Hercule et Omphale",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/omphale1.jpg", titre: "Hercule et Omphale", peintre: "Boulanger" },
+    { image: "images/omphale2.jpg", titre: "Hercule et Omphale", peintre: "Lemoyne" },
+    { image: "images/omphale3.jpg", titre: "Hercule et Omphale", peintre: "Rubens" },
+    { image: "images/omphale4.jpg", titre: "Héraclès et Omphale", peintre: "Inconnu" },
+    { image: "images/omphale5.jpg", titre: "Hercule et Omphale", peintre: "Boucher" }
+
+  ]
+},
+
+{
+  nom: "Les Noces de Thétis et Pélée",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/thetis1.jpg", titre: "Les Noces de Thétis et Pélée", peintre: "Sadeler" },
+    { image: "images/thetis2.jpg", titre: "Les Noces de Thétis et Pélée", peintre: "Haarlem" },
+    { image: "images/thetis3.jpg", titre: "Les Noces de Thétis et Pélée", peintre: "Bruges" },
+    { image: "images/thetis4.jpg", titre: "Mariage de Pélée et Thétis", peintre: "Bloemaert" }
+
+  ]
+},
+
+{
+  nom: "L'enlèvement de Ganymède",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/ganymede1.jpg", titre: "Le Rapt de Ganymède", peintre: "Rembrandt" },
+    { image: "images/ganymede2.jpg", titre: "L'enlèvement de Ganymède", peintre: "Le Corrège" },
+    { image: "images/ganymede3.jpg", titre: "L'enlèvement de Ganymède", peintre: "Inconnu" },
+    { image: "images/ganymede4.jpg", titre: "Ganymède enlevé par Jupiter", peintre: "Le Sueur" },
+    { image: "images/ganymede5.jpg", titre: "L'enlèvement de Ganymède", peintre: "Chauveau" }
+
+  ]
+},
+
+{
+  nom: "Jupiter et Léda",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/leda1.jpg", titre: "Titre inconnu", peintre: "Inconnu" },
+    { image: "images/leda2.jpg", titre: "Léda et le cygne", peintre: "Melzi" },
+    { image: "images/leda3.jpg", titre: "Léda et le cygne", peintre: "Checa" },
+    { image: "images/leda4.jpg", titre: "Léda et Zeus (en cygne)", peintre: "Inconnu" },
+    { image: "images/leda5.jpg", titre: "Léda et le cygne", peintre: "Carrier-Belleuse" }
+
+  ]
+},
+
+{
+  nom: "L'enlèvement de Proserpine",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/proserpine1.jpg", titre: "L'Enlèvement de Proserpine", peintre: "Bernin" },
+    { image: "images/proserpine2.jpg", titre: "Enlèvement de Perséphone par Hadès", peintre: "Inconnu" },
+    { image: "images/proserpine3.jpg", titre: "L'Enlèvement de Proserpine", peintre: "Rembrandt" },
+    { image: "images/proserpine4.jpg", titre: "Enlèvement de Persépone", peintre: "Inconnu" },
+    { image: "images/proserpine5.jpg", titre: "L'Enlèvement de Proserpine", peintre: "Pignoni" }
+
+  ]
+},
+
+{
+  nom: "Diane et Actéon",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/acteon1.jpg", titre: "Diane et Actéon", peintre: "Cranach" },
+    { image: "images/acteon2.jpg", titre: "Diane et Actéon", peintre: "Arpin" },
+    { image: "images/action3.jpg", titre: "Diane et ses nymphes surprises au bain par Actéon", peintre: "Rembrandt" },
+    { image: "images/action4.jpg", titre: "Diane et Actéon", peintre: "Corot" },
+    { image: "images/acteon5.jpg", titre: "Diane et Actéon", peintre: "Gérôme" }
+
+  ]
+},
+
+{
+  nom: "Apollon et Marsyas",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/marsyas1.jpg", titre: "Apollon et Marsyas", peintre: "Pothos" },
+    { image: "images/marsyas2.jpg", titre: "Apollon et Marsyas", peintre: "Liss" },
+    { image: "images/marsyas3.jpg", titre: "Le Défit entre Apollon et Marsyas", peintre: "Bronzino" },
+    { image: "images/marsyas4.jpg", titre: "Le concours entre Apolloon et Marsyas", peintre: "Praxitèle" },
+    { image: "images/marsyas5.jpg", titre: "Marsyas terrassé par Apollon", peintre: "Chenavard" }
+
+  ]
+},
+
+{
+  nom: "Le lion de Némée",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/lion1.jpg", titre: "Héraclès combattant le lion de Némée", peintre: "Inconnu" },
+    { image: "images/lion2.jpg", titre: "Hercule affrontant le lion de Némée", peintre: "Francisco de Zurbaran" },
+    { image: "images/lion3.jpg", titre: "Le combat d'Hercule avec le lion de Némée", peintre: "Rubens" },
+    { image: "images/lion4.jpg", titre: "Représentation de l'école florentine", peintre: "Anonyme" },
+    { image: "images/lion5.jpg", titre: "Sur le planfond de la Villa Farnesina", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "L'hydre de Lerne",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/hydre1.jpg", titre: "Héraclès et l'Hydre de Lerne", peintre: "Inconnu" },
+    { image: "images/hydre2.jpg", titre: "Fragment de jarre italiote à figure rouges montrant Héraclès contre l'hydre de Lerne", peintre: "Inconnu" },
+    { image: "images/hydre3.jpg", titre: "Hercule terrassant l'hydre de Lerne", peintre: "Reni" },
+    { image: "images/hydre4.jpg", titre: "Hercule et l'Hydre de Lerne", peintre: "Moreau" },
+    { image: "images/hydre5.jpg", titre: "Hercule et l'hydre de Lerne", peintre: "Pollaiolo" }
+
+  ]
+},
+
+{
+  nom: "L'Enlèvement d'Hélène par Pâris",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/helene1.jpg", titre: "L'enlèvement d'Hélène", peintre: "Reni" },
+    { image: "images/helene2.jpg", titre: "L'enlèvment d'Hélène, ou Bataille navale", peintre: "Tintoret" },
+    { image: "images/helene3.jpg", titre: "L'enlèvement d'Hélène", peintre: "Gavin" },
+    { image: "images/helene4.jpg", titre: "L'enlèvement d'Hélène", peintre: "Inconnu" },
+    { image: "images/helene5.jpg", titre: "L'enlèvement d'Hélène", peintre: "Piazzetta" }
+
+  ]
+},
+
+{
+  nom: "Ulysse et Polyphème",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/polypheme1.jpg", titre: "Ulysse aveugle Polyphème", peintre: "Inconnu" },
+    { image: "images/polypheme2.jpg", titre: "Ulysse et Polyphème", peintre: "Rusconi" },
+    { image: "images/polypheme3.jpg", titre: "Ulysee et Polyphème", peintre: "Jordaens" },
+    { image: "images/polypheme4.jpg", titre: "Ulysse et Polyphème", peintre: "Böcklin" },
+    { image: "images/polypheme5.jpg", titre: "Polyphème aveuglé par Ulysse et ses compagnons", peintre: "Stradanus" }
+
+  ]
+},
+
+{
+  nom: "Enée et Anchise fuyant Troie en flammes",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/enee1.jpg", titre: "Enée portant son père Anchise après la ruine de Troie", peintre: "François de Nomé" },
+    { image: "images/enee2.jpg", titre: "La Fuite d'Enée après l'incendie de Troie", peintre: "Rubens" },
+    { image: "images/enee3.jpg", titre: "Enée portant son père Anchise", peintre: "Carl van Loo" },
+    { image: "images/enee4.jpg", titre: "Enée, Anchise et Ascagne", peintre: "Bernini"}
+
+  ]
+},
+
+{
+  nom: "Jason et la Toison d'or",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/toison1.jpg", titre: "Jason apportant à Pélias la Toison d'or", peintre: "Inconnu" },
+    { image: "images/toison2.jpg", titre: "Jason présentant la toison d'or dans le temple de Jupiter", peintre: "Pierre France" },
+    { image: "images/toison3.jpg", titre: "Jason avec la Toison d'Or", peintre: "Rubens" },
+    { image: "images/toison4.jpg", titre: "Jason à la Toison d'or", peintre: "Thorvaldsen"}
+
+  ]
+},
+
+{
+  nom: "Thésée et le Minotaure",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/minotaure1.jpg", titre: "Thésée comabt le Minotaure, assisté par Athéna", peintre: "Inconnu" },
+    { image: "images/minotaure2.jpg", titre: "Thésée et le Minotaure", peintre: "Oionokles" },
+    { image: "images/minotaure3.jpg", titre: "Thésée combattant le Minotaure", peintre: "Ramey" },
+    { image: "images/minotaure4.jpg", titre: "Thésée combattant le Minotaure", peintre: "Barye"}
+
+  ]
+},
+
+{
+  nom: "Persée et Méduse",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/meduse.jpg", titre: "Persée tenant la tête de Méduse", peintre: "Cellini" },
+    { image: "images/meduse2.jpg", titre: "La décapitation de Méduse donne naissance à Pégase et Chrysaor", peintre: "Burne-Jones" },
+    { image: "images/meduse3.jpg", titre: "Persée décapitant Méduse", peintre: "Giordano" },
+    { image: "images/meduse4.jpg", titre: "Persée et la Gorgone", peintre: "Marqueste" }
+
+  ]
+},
+
+{
+  nom: "Le Suicide de Didon",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/didon1.jpg", titre: "La Mort de Didon", peintre: "Rubens" },
+    { image: "images/didon2.jpg", titre: "La Mort de Didon", peintre: "Vouet" },
+    { image: "images/didon3.jpg", titre: "La mort de Didon", peintre: "Bourdon" },
+    { image: "images/didon4.jpg", titre: "La Mort de Didon", peintre: "Füssli" },
+    { image: "images/didon5.jpg", titre: "Mort de Didon", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "Persée libérant Andromède",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/andromede1.jpg", titre: "Persée délivrant Andromède du monstre marin", peintre: "Inconnu" },
+    { image: "images/andromede2.jpg", titre: "Persée délivrant Andromède", peintre: "Titien" },
+    { image: "images/andromede3.jpg", titre: "Persée secourant Andromède", peintre: "Wtewael" },
+    { image: "images/andromede4.jpg", titre: "La Délivrance d'Andromède", peintre: "Mignard" },
+    { image: "images/andromede5.jpg", titre: "Persée délivrant Andromède", peintre: "Véronèse" }
+
+  ]
+},
+
+{
+  nom: "Hercule enfant étouffant les serpents",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/serpent1.jpg", titre: "Héraclès enfant avec le serpent", peintre: "Inconnu" },
+    { image: "images/serpent2.jpg", titre: "Hercule enfant etouffant les deux serpents envoyés par Héra", peintre: "Anonyme" },
+    { image: "images/serpent3.jpg", titre: "Hercule enfant tuant les serpents", peintre: "Poussin" }
+
+  ]
+},
+
+{
+  nom: "Vénus et Mars surpris par Vulcain",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/vulcain1.jpg", titre: "Mars et Vénus surpris par Vulcain ou Vénus, Vulcain et Mars", peintre: "Tintoret" },
+    { image: "images/vulcain2.jpg", titre: "Mars et Vénus pris au piège par Vulcain", peintre: "Inconnu" },
+    { image: "images/vulcain3.jpg", titre: "Mars et Vénus surpris par Vulcain", peintre: "Lagrenée" }
+
+  ]
+},
+
+{
+  nom: "La mort d'Achille",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/mortachille1.jpg", titre: "La mort d'Achille", peintre: "Rubens" },
+    { image: "images/mortachille2.jpg", titre: "La mort d'Achille", peintre: "Hamilton" }
+
+  ]
+},
+
+{
+  nom: "La Mort d'Hercule",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/morthercule1.jpg", titre: "Mort d'Héraclès", peintre: "Francisco de Zurbaran" },
+    { image: "images/morthercule2.jpg", titre: "Mort d'Hercule", peintre: "Anonyme" },
+    { image: "images/morthercule3.jpg", titre: "Gravure sur la mort d'Hercule", peintre: "Salmon" }
+
+  ]
+},
+
+{
+  nom: "Les pommes d'or des Hespérides",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/pommedor.jpg", titre: "Hercule dérobant les pommes d'or", peintre: "Inconnu" },
+    { image: "images/pommedor2.jpg", titre: "Hercule au jardin des Hespérides", peintre: "Inconnu" },
+    { image: "images/pommedor3.jpg", titre: "Hercule portant la sphère célèste", peintre: "Orley" },
+    { image: "images/pommedor4.jpg", titre: "Plafon représentant Hercule portant la sphère célèste", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "Les supplices de Prométhée",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/promethee1.jpg", titre: "Prométhée enchaîné avec l'aigle", peintre: "Arcésilas" },
+    { image: "images/promethee2.jpg", titre: "Héraclès libérant Prométhée", peintre: "Inconnu" },
+    { image: "images/promethee3.jpg", titre: "Prométhée enchaîné", peintre: "Adam" },
+    { image: "images/promethee4.jpg", titre: "La torture de Prométhée", peintre: "Rosa" },
+    { image: "images/promethee5.jpg", titre: "Le supplice de Prométhée", peintre: "Lair" }
+
+  ]
+},
+
+{
+  nom: "Jupiter et Io",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/io1.jpg", titre: "Jupiter et Io", peintre: "Le Corrège" },
+    { image: "images/io2.jpg", titre: "Jupiter et Io", peintre: "Hoppner" },
+    { image: "images/io3.jpg", titre: "Jupiter, Junon et Io", peintre: "Nattier" }
+
+  ]
+},
+
+{
+  nom: "Le supplice de Sisyphe",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/sisyphe1.jpg", titre: "Sisyphe", peintre: "Titien" },
+    { image: "images/sisyphe2.jpg", titre: "Perséphone surveillant Sisyphe dans les Enfers", peintre: "Inconnu" },
+    { image: "images/sisyphe3.jpg", titre: "Sisyphe", peintre: "Stuck" }
+
+  ]
+},
+
+{
+  nom: "Les supplices de Tantale",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/tantale1.jpg", titre: "Le repas de Tantale", peintre: "Taraval" },
+    { image: "images/tantale2.jpg", titre: "Le supplice de Tantale", peintre: "Daumier" }
+
+  ]
+},
+
+{
+  nom: "Minerve et Arachné",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/arachne1.jpg", titre: "Minerve et Arachné", peintre: "Houasse" },
+    { image: "images/arachne2.jpg", titre: "Minerve changeant Arachné en araignée", peintre: "Ubeleski" },
+    { image: "images/arachne3.jpg", titre: "Minerve change Arachné en araignée", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "Pyrame et Thisbé",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/pyrame1.jpg", titre: "Pyrmae et Thisbé", peintre: "Inconnu" },
+    { image: "images/pyrame2.jpg", titre: "Paysage orageux avec Pyrame et Thisbé", peintre: "Poussin" },
+    { image: "images/pyrame3.jpg", titre: "Pyrame et Thisbé", peintre: "Dufresnoy" }
+
+  ]
+},
+
+{
+  nom: "Saturne dévorant ses enfants",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/saturne1.jpg", titre: "Saturne dévorant un de ses fils", peintre: "Goya" },
+    { image: "images/saturne2.jpg", titre: "Saturne dévorant l'un de ses enfants", peintre: "Rubens" }
+
+  ]
+},
+
+{
+  nom: "Héro et Léandre",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/hero1.jpg", titre: "Héro et Léandre", peintre: "Rubens" },
+    { image: "images/hero2.jpg", titre: "Héro pleure la mort de Léandre", peintre: "Backereel" },
+    { image: "images/hero3.jpg", titre: "Héro et Léandre", peintre: "Baader" },
+    { image: "images/hero4.jpg", titre: "Héro et Léandre", peintre: "Inconnu" }
+
+  ]
+},
+
+{
+  nom: "Hercule et Déjanire",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/dejanire1.jpg", titre: "Héraclès, Déjanire et Nessos", peintre: "Inconnu" },
+    { image: "images/dejanire2.jpg", titre: "Enlèvement de Déjanire", peintre: "Moreau" },
+    { image: "images/dejanire3.jpg", titre: "Nessos et Déjanire", peintre: "Simonet" }
+
+  ]
+},
+
+{
+  nom: "Orphée et Eurydice",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/eurydice1.jpg", titre: "Orphée et Eurydice", peintre: "Poussin" },
+    { image: "images/eurydice2.jpg", titre: "Orphée et Eurydice", peintre: "Poynter" },
+    { image: "images/eurydice3.jpg", titre: "Orphée et Eurydice devant Hades et Perséphone", peintre: "Rubens" }
+
+  ]
+},
+
+{
+  nom: "Diane et Endymion",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/endymion1.jpg", titre: "Diane et Endymion", peintre: "Preti" },
+    { image: "images/endymion2.jpg", titre: "Diane et Endymion", peintre: "Crane" },
+    { image: "images/endymion3.jpg", titre: "Diane et Endymion", peintre: "Fragonard" }
+
+  ]
+},
+
+{
+  nom: "Narcisse",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/narcisse1.jpg", titre: "Narcisse", peintre: "Caravage" },
+    { image: "images/narcisse2.jpg", titre: "Echo et Narcisse", peintre: "Waterhouse" },
+    { image: "images/narcisse3.jpg", titre: "La mort de Narcisse, paysage historique", peintre: "Fabre" }
+
+  ]
+},
+
+{
+  nom: "Bacchus et Ariane",
+  explication: "Aefken écrira ça plus tard.",
+
+  tableaux: [
+
+    { image: "images/ariane1.jpg", titre: "Bacchus et Ariane", peintre: "Titien" }
+
+  ]
+},
+
+{
+  nom: "Le Jugement de Pâris",
+  explication: "Aefken va écrire ça une autre fois.",
+
+  tableaux: [
+
+    { image: "images/paris1.jpg", titre: "Le jugement de Pâris", peintre: "Floris" },
+    { image: "images/paris2.jpg", titre: "Le jugement de Pâris", peintre: "Cranach" },
+    { image: "images/paris3.jpg", titre: "Le jugement de Pâris", peintre: "Rubens" },
+    { image: "images/paris4.jpg", titre: "Jugement de Pâris", peintre: "Inconnu" },
+    { image: "images/paris5.jpg", titre: "Le Jugement de Pâris", peintre: "Helsted" }
+
+  ]
+},
+
+{
+  nom: "Neptune et Amhitrite",
+  explication: "Aefken va écrire ça une autre fois.",
+
+  tableaux: [
+
+    { image: "images/amphitrite1.jpg", titre: "Neptune et Amphitrite", peintre: "Inconnu" },
+    { image: "images/amphitrite2.jpg", titre: "Neptune et Amphitrite", peintre: "Gheyn II" },
+    { image: "images/amphitrite3.jpg", titre: "Neptune et Amphitrite", peintre: "Ricci" },
+    { image: "images/amphitrite4.jpg", titre: "Amphitrite et Poséidon", peintre: "Inconnu" },
+    { image: "images/amphitrite5.jpg", titre: "Neptune et Amphitrite dans l'orage", peintre: "Jordaens" }
+
+  ]
+},
+
+{
+  nom: "Vénus et Adonis",
+  explication: "Aefken va écrire ça une autre fois.",
+
+  tableaux: [
+
+    { image: "images/adonis1.jpg", titre: "Aphrodite et Adonis", peintre: "Inconnu" },
+    { image: "images/adonis2.jpg", titre: "Vénus et Adonis", peintre: "Titien" },
+    { image: "images/adonis3.jpg", titre: "Vénus et Adonis", peintre: "Spranger" },
+    { image: "images/adonis4.jpg", titre: "Vénus et Adonis", peintre: "Goltzius" },
+    { image: "images/adonis5.jpg", titre: "Vénus et Adonis", peintre: "Ricci" }
+
+  ]
+},
+
+{
+  nom: "La Mort d'Adonis",
+  explication: "Aefken va écrire ça une autre fois.",
+
+  tableaux: [
+
+    { image: "images/mortadonis1.jpg", titre: "La mort d'Adonis", peintre: "Troschel" },
+    { image: "images/mortadonis2.jpg", titre: "La mort d'Adonis", peintre: "Mosnier" },
+    { image: "images/mortadonis3.jpg", titre: "Vénus pleurant Adonis ou La Mort d'Adonis", peintre: "Poussin" },
+    { image: "images/mortadonis4.jpg", titre: "Vénus et Adonis", peintre: "Rubens" },
+    { image: "images/mortadonis5.jpg", titre: "Vénus pleurant Adonis", peintre: "Véronèse" }
+
+  ]
+},
+
+{
+  nom: "Jupiter et Sémélé",
+  explication: "Sémélé périt en voulant voir Zeus dans sa forme divine.",
+
+  tableaux: [
+
+    { image: "images/semele1.jpg", titre: "Sémélé frappée par la foudre de Zeus", peintre: "Bertin" },
+    { image: "images/semele2.jpg", titre: "Jupiter et Sémélé", peintre: "Ricci" },
+    { image: "images/semele3.jpg", titre: "Jupiter et Sémélé", peintre: "Rubens" }
+
+  ]
+}
+
+];
+
+/* =========================
+   VARIABLES
+========================= */
+
+let remainingQuestions = [];
+let nombreQuestions = 15;
+
+let score = 0;
+
+/* =========================
+   CREATION QUESTIONS
+========================= */
+
+iconographies.forEach(ico => {
+
+  ico.tableaux.forEach(tableau => {
+
+    remainingQuestions.push({
+
+      nom: ico.nom,
+      explication: ico.explication,
+
+      image: tableau.image,
+      titre: tableau.titre,
+      peintre: tableau.peintre
+
+    });
+
+  });
+
+});
+
+/* =========================
+   SCORE
+========================= */
+
+function updateScore() {
+
+  document.getElementById("score").innerText = score;
+}
+
+function afficherPlusUn() {
+
+  const plus = document.getElementById("plusOne");
+
+  plus.style.opacity = "1";
+
+  plus.style.transform = "translateY(-25px)";
+
+  setTimeout(() => {
+
+    plus.style.opacity = "0";
+
+    plus.style.transform = "translateY(0px)";
+
+  }, 700);
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+function nouvelleQuestion() {
+
+  const card = document.getElementById("card");
+
+  card.style.display = "none";
+
+  card.innerHTML = "";
+
+  const nextDiv = document.getElementById("next");
+
+  nextDiv.style.display = "none";
+
+  nextDiv.innerHTML = "";
+
+  if (remainingQuestions.length === 0) {
+
+    finDuJeu();
+
+    return;
+  }
+
+  const randomIndex =
+    Math.floor(Math.random() * remainingQuestions.length);
+
+  const question = remainingQuestions[randomIndex];
+
+  remainingQuestions.splice(randomIndex, 1);
+
+  document.getElementById("image").src = question.image;
+
+  let propositions = [question.nom];
+
+  while (propositions.length < 3) {
+
+    let random =
+      iconographies[Math.floor(Math.random() * iconographies.length)].nom;
+
+    if (!propositions.includes(random)) {
+
+      propositions.push(random);
+    }
+  }
+
+  propositions.sort(() => Math.random() - 0.5);
+
+  const choicesDiv = document.getElementById("choices");
+
+  choicesDiv.innerHTML = "";
+
+  propositions.forEach(p => {
+
+    const btn = document.createElement("button");
+
+    btn.innerText = p;
+
+    btn.onclick = () => montrerCarte(question, p);
+
+    choicesDiv.appendChild(btn);
+  });
+}
+
+/* =========================
+   RESULTAT
+========================= */
+
+function montrerCarte(question, choix) {
+
+  const card = document.getElementById("card");
+
+  const choices = document.getElementById("choices");
+
+  card.style.display = "block";
+
+  card.innerHTML = `
+
+    <h3>${question.nom}</h3>
+
+    <p><strong>${question.titre}</strong></p>
+
+    <p>${question.peintre}</p>
+
+    <hr>
+
+    <p>${question.explication}</p>
+
+  `;
+
+  const buttons = choices.querySelectorAll("button");
+
+  buttons.forEach(b => {
+
+    b.disabled = true;
+
+    const isCorrect = b.innerText === question.nom;
+
+    const isChosen = b.innerText === choix;
+
+    if (isCorrect) {
+
+      b.style.backgroundImage = "url('images/ange.png')";
+
+      b.style.color = "white";
+    }
+
+    if (isChosen && !isCorrect) {
+
+      b.style.backgroundImage = "url('images/cerbere.png')";
+
+      b.style.color = "white";
+    }
+
+  });
+
+  if (choix === question.nom) {
+
+    score++;
+
+    updateScore();
+
+    afficherPlusUn();
+  }
+
+  const nextDiv = document.getElementById("next");
+
+  nextDiv.style.display = "flex";
+
+  const nextBtn = document.createElement("button");
+
+  nextBtn.innerText = "Suivant";
+
+  nextBtn.onclick = () => nouvelleQuestion();
+
+  nextDiv.appendChild(nextBtn);
+}
+
+/* =========================
+   CONFETTIS
+========================= */
+
+function lancerConfettis() {
+
+  const canvas = document.getElementById("confetti");
+
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let confettis = [];
+
+  for(let i = 0; i < 180; i++) {
+
+    confettis.push({
+
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+
+      size: Math.random() * 10 + 5,
+
+      speed: Math.random() * 3 + 2
+
+    });
+  }
+
+  function draw() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    confettis.forEach(c => {
+
+      ctx.fillStyle = "gold";
+
+      ctx.fillRect(c.x, c.y, c.size, c.size);
+
+      c.y += c.speed;
+
+      if(c.y > canvas.height) {
+
+        c.y = -10;
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+/* =========================
+   FIN
+========================= */
+
+function finDuJeu() {
+
+  document.getElementById("scoreBoard").style.display = "none";
+
+  document.getElementById("plusOne").style.display = "none";
+
+  document.getElementById("image").style.display = "none";
+
+  document.getElementById("choices").style.display = "none";
+
+  document.getElementById("next").style.display = "none";
+
+  document.getElementById("card").style.display = "none";
+
+  /* TOTAL QUESTIONS */
+
+  const totalQuestions = nombreQuestions;
+
+  /* RANG */
+
+  let rang = "";
+
+  if(score <= totalQuestions * 0.25) {
+
+    rang = "Mortel oublié";
+
+  }
+
+  else if(score <= totalQuestions * 0.50) {
+
+    rang = "Disciple des temples";
+
+  }
+
+  else if(score <= totalQuestions * 0.75) {
+
+    rang = "Héros béni";
+
+  }
+
+  else if(score < totalQuestions) {
+
+    rang = "Favori de l’Olympe";
+
+  }
+
+  else {
+
+    rang = "Égal des dieux";
+
+  }
+
+  /* CREATION ECRAN FIN */
+
+  const fin = document.createElement("div");
+
+  fin.id = "finEcran";
+
+  fin.style.position = "fixed";
+
+  fin.style.top = "50%";
+
+  fin.style.left = "50%";
+
+  fin.style.transform = "translate(-50%, -50%)";
+
+  fin.style.textAlign = "center";
+
+  fin.innerHTML = `
+
+    <div id="finTitre">
+      ❦ Olympe ❦
+    </div>
+
+    <div id="finSousTitre">
+      Les dieux ont observé votre savoir
+    </div>
+
+    <div id="finScore">
+      ${score} bénédictions obtenues
+    </div>
+
+    <div id="finRang">
+      ${rang}
+    </div>
+
+    <div style="display:flex; gap:25px; justify-content:center;">
+
+      <button
+        onclick="location.reload()"
+        class="finButton">
+
+        Rejouer
+
+      </button>
+
+      <button
+        onclick="history.back()"
+        class="finButton">
+
+        Retour
+
+      </button>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(fin);
+
+  /* CONFETTIS */
+
+  if(score >= totalQuestions / 2) {
+
+    lancerConfettis();
+
+  }
+
+}
+
+/* =========================
+   LANCEMENT
+========================= */
+
+function demarrerJeu(nombre) {
+
+  document.getElementById("menuQuestions").style.display = "none";
+
+  document.getElementById("image").style.display = "block";
+
+  document.getElementById("choices").style.display = "flex";
+
+  document.getElementById("scoreBoard").style.display = "block";
+
+  document.getElementById("info").style.display = "flex";
+
+  nombreQuestions = nombre;
+
+  if(nombre !== "all") {
+
+    remainingQuestions = remainingQuestions
+      .sort(() => Math.random() - 0.5)
+      .slice(0, nombre);
+  }
+
+  nouvelleQuestion();
+}
+
+</script>
+
+</body>
+
+</html>
